@@ -10,6 +10,7 @@ kernelspec:
   name: python3
 mystnb:
   execution_mode: force
+  output_stderr: remove
 ---
 
 # How do I set the exposure time?

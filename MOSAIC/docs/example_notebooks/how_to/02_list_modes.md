@@ -10,6 +10,7 @@ kernelspec:
   name: python3
 mystnb:
   execution_mode: force
+  output_stderr: remove
 ---
 
 # Which observing modes exist, and what wavelengths do they cover?
