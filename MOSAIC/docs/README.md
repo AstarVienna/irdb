@@ -75,6 +75,19 @@ Copy the desired notebook out first.
 |----------|-------------|
 | [`MOSAIC_demo.ipynb`](example_notebooks/MOSAIC_demo.ipynb) | Introductory overview of how to run MOSAIC simulations in ScopeSim |
 
+### How-to pages
+
+Short, single-topic pages (one screen, at most 20 lines of code each) to get
+started with MOSAIC in ScopeSim. They are in
+`docs/example_notebooks/how_to/`.
+
+```{toctree}
+:maxdepth: 1
+:glob:
+
+example_notebooks/how_to/*
+```
+
 ### Instrument homepage
 
 [MOSAIC at mosaic-elt.eu](https://mosaic-elt.eu/index.php/instrument/)
