@@ -20,7 +20,7 @@ from scopesim.source.source_templates import star_field
 PLOTS = False
 PKGS_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "../.."))
 scopesim.rc.__config__["!SIM.file.local_packages_path"] = PKGS_DIR
-
+scopesim.rc.__currsys__["!SIM.file.error_on_missing_file"] = True
 
 class TestLoads:
     """Test that irdb/MOSAIC is loaded and an OpticalTrain is produced"""
