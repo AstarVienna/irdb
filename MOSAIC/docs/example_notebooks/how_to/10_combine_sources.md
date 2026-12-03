@@ -41,7 +41,7 @@ star = sim_tp.misc.point_source(sed="pickles/g2v", amplitude=24 * u.ABmag,
 scene = galaxy + star
 scene.plot()
 
-mosaic = sim.Simulation("MOSAIC", "MOS-LR-J")
+mosaic = sim.Simulation("MOSAIC", "MOS-LR-J", properties={"!INST.pixel_scale": 0.02})  # ~4x less RAM
 hdul = mosaic(scene, exptime=600)
 plt.figure()
 plt.plot(hdul[1].data["wavelength"], hdul[1].data["spectrum"], lw=0.5)
@@ -54,9 +54,10 @@ see [Sky subtraction](14_sky_subtraction) to get at the sources. To move a whole
 (in arcsec).
 
 ```{warning}
-**VIS modes need a lot of memory.** In ScopeSim 0.12.0 a VIS-mode run
-(MOS-LR-B/R, MOS-HR-B/R) with a real source peaks at about 9 GB of RAM; NIR
-modes need about 2.5 GB. That's why this page uses MOS-LR-J.
+**VIS modes need a lot of memory.** With the default settings a VIS-mode run
+with a real source peaks at about 9 GB of RAM. `"!INST.pixel_scale": 0.02`
+brings this under 3 GB (see [Set the exposure time](04_exposure_time)).
+NIR modes need under 1 GB with it, so this page uses MOS-LR-J.
 ```
 
 ```{note}

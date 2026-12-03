@@ -36,7 +36,7 @@ import scopesim_templates as sim_tp
 from scopesim.source.source_templates import empty_sky
 
 star = sim_tp.misc.point_source(sed="pickles/g2v", amplitude=22 * u.ABmag, filter_curve="J")
-mosaic = sim.Simulation("MOSAIC", "MOS-LR-J")
+mosaic = sim.Simulation("MOSAIC", "MOS-LR-J", properties={"!INST.pixel_scale": 0.02})  # ~4x less RAM
 obj = mosaic(star, exptime=3600)[1].data
 sky = mosaic(empty_sky(), exptime=3600)[1].data
 net = obj["spectrum"] - sky["spectrum"]

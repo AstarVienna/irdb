@@ -32,7 +32,8 @@ import matplotlib.pyplot as plt
 import scopesim as sim
 from scopesim.source.source_templates import empty_sky
 
-hdul = sim.Simulation("MOSAIC", "MOS-LR-J")(empty_sky(), exptime=60)
+mos = sim.Simulation("MOSAIC", "MOS-LR-J", properties={"!INST.pixel_scale": 0.02})  # ~4x less RAM
+hdul = mos(empty_sky(), exptime=60)
 hdul.info()
 print(hdul[1].columns)
 ```
@@ -41,7 +42,8 @@ print(hdul[1].columns)
 on the sky and its whole spectrum stored as arrays:
 
 ```{code-cell} ipython3
-fibres = sim.Simulation("MOSAIC", "mIFU-LR-H")(empty_sky(), exptime=60)[1].data
+ifu = sim.Simulation("MOSAIC", "mIFU-LR-H", properties={"!INST.pixel_scale": 0.02})
+fibres = ifu(empty_sky(), exptime=60)[1].data
 print(len(fibres), "fibres, columns:", fibres.columns.names)
 print("first fibre:", fibres["id"][0], "at x, y =", fibres["x"][0], fibres["y"][0], "arcsec")
 
@@ -54,7 +56,8 @@ The format is set by `!OBS.output_format`: `"collapse1d"` (MOS default),
 row). To get the individual MOS fibres, set it when creating the simulation:
 
 ```{code-cell} ipython3
-mosaic = sim.Simulation("MOSAIC", "MOS-LR-J", properties={"!OBS.output_format": "table"})
+mosaic = sim.Simulation("MOSAIC", "MOS-LR-J", properties={"!OBS.output_format": "table",
+                                                          "!INST.pixel_scale": 0.02})
 print(len(mosaic(empty_sky(), exptime=60)[1].data), "fibres")
 ```
 
