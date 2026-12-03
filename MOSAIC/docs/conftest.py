@@ -20,23 +20,28 @@ STARTUP_TIMEOUT = 120  # seconds to wait for the kernel to come up
 
 
 def pytest_addoption(parser):
-    parser.addoption(
-        "--notebooks",
-        action="store_true",
-        default=False,
-        help="Collect and execute the MyST notebooks in docs/.",
-    )
-    parser.addoption(
-        "--notebook-setup",
-        default=None,
-        metavar="PATH",
-        help=(
-            "Python file executed in each notebook's kernel before its own "
-            "cells. Defaults to _notebook_setup.py next to this conftest, if "
-            "present. Use for test-only environment wiring that must not "
-            "appear in the published docs."
-        ),
-    )
+    # METIS/docs/conftest.py registers the same options. A whole-repo pytest
+    # run loads both conftests, so skip if they are already registered.
+    try:
+        parser.addoption(
+            "--notebooks",
+            action="store_true",
+            default=False,
+            help="Collect and execute the MyST notebooks in docs/.",
+        )
+        parser.addoption(
+            "--notebook-setup",
+            default=None,
+            metavar="PATH",
+            help=(
+                "Python file executed in each notebook's kernel before its own "
+                "cells. Defaults to _notebook_setup.py next to this conftest, if "
+                "present. Use for test-only environment wiring that must not "
+                "appear in the published docs."
+            ),
+        )
+    except ValueError:
+        pass
 
 
 def pytest_collect_file(file_path: Path, parent):
