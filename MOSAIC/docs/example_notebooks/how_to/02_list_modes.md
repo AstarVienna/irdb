@@ -15,6 +15,14 @@ mystnb:
 
 # Which observing modes exist, and what wavelengths do they cover?
 
+```{code-cell} ipython3
+:tags: [remove-cell]
+
+# Hidden in the rendered docs: keep ScopeSim log lines out of the page output
+import scopesim
+scopesim.set_console_log_level("ERROR")
+```
+
 The MOSAIC package has 12 modes: fibre MOS in the visible (`MOS-*-B/R`) and
 near-infrared (`MOS-*-J/H`), and the NIR multi-object IFU (`mIFU-*`). `LR` and
 `HR` stand for low and high spectral resolution. The wavelength range of each

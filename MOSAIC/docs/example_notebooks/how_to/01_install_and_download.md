@@ -15,6 +15,14 @@ mystnb:
 
 # How do I install ScopeSim and get the MOSAIC package?
 
+```{code-cell} ipython3
+:tags: [remove-cell]
+
+# Hidden in the rendered docs: keep ScopeSim log lines out of the page output
+import scopesim
+scopesim.set_console_log_level("ERROR")
+```
+
 ScopeSim is the simulation engine; the MOSAIC *instrument package* (from the
 IRDB) holds the optical model. Install ScopeSim from PyPI (ScopeSim ≥ 0.12
 needs Python ≥ 3.12):

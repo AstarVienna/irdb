@@ -15,6 +15,14 @@ mystnb:
 
 # How do I set the exposure time?
 
+```{code-cell} ipython3
+:tags: [remove-cell]
+
+# Hidden in the rendered docs: keep ScopeSim log lines out of the page output
+import scopesim
+scopesim.set_console_log_level("ERROR")
+```
+
 Pass the total exposure time in seconds as `exptime` when you run the
 simulation. Here we observe an empty patch of sky:
 

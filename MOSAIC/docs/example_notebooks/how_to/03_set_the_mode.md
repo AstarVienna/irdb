@@ -15,6 +15,14 @@ mystnb:
 
 # How do I set the observing mode?
 
+```{code-cell} ipython3
+:tags: [remove-cell]
+
+# Hidden in the rendered docs: keep ScopeSim log lines out of the page output
+import scopesim
+scopesim.set_console_log_level("ERROR")
+```
+
 Pass the mode name as the second argument when you create the `Simulation`.
 Without one, you get the default mode, `MOS-LR-R`.
 
