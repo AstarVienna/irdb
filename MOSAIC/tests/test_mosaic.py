@@ -21,7 +21,6 @@ PLOTS = False
 PKGS_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "../.."))
 scopesim.rc.__config__["!SIM.file.local_packages_path"] = PKGS_DIR
 
-
 class TestLoads:
     """Test that irdb/MOSAIC is loaded and an OpticalTrain is produced"""
 
