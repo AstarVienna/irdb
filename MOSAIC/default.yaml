@@ -231,7 +231,7 @@ mode_yamls :
     properties:
       ins_mode: mIFU-HR-H
       fibre_ter_file: TER_mIFU_HR-H.dat
-      spec_ter_file:  TER_spec_HR_H.dat
+      spec_ter_file:  TER_spec_HR-H.dat
       trace_file: TRACE_mIFU-HR-H.fits
       dispersion: 2.4e-5    # um/pixel on detector
       resolution: 72000     # resolution of sky spectrum
